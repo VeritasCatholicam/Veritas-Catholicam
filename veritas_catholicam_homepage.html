@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Veritas Catholicam — proclaiming Jesus Christ and the fullness of the Catholic faith through Scripture, tradition, prayer, and the witness of miracles.">
+  <meta name="theme-color" content="#241016">
+  <title>Veritas Catholicam | The Catholic Faith</title>
+  <style>
+    :root {
+      --wine: #241016;
+      --wine-2: #351923;
+      --wine-3: #512735;
+      --gold: #c9a45c;
+      --gold-light: #e7d3a1;
+      --ivory: #f5f0e5;
+      --paper: #e9e0cf;
+      --ink: #211b18;
+      --muted: #bfb3a6;
+      --line: rgba(201,164,92,.32);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    .topline { height: 5px; background: linear-gradient(90deg, #6e2738, var(--gold), #6e2738); }
+    header { background: var(--wine); color: var(--ivory); border-bottom: 1px solid var(--line); }
+    .nav-wrap { max-width: 1180px; margin: auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { text-decoration: none; display: flex; align-items: center; gap: 13px; }
+    .brand-mark { width: 42px; height: 42px; border: 1px solid var(--gold); color: var(--gold-light); display: grid; place-items: center; font: 28px var(--serif); }
+    .brand-name { font: 20px var(--serif); letter-spacing: .11em; text-transform: uppercase; }
+    .brand-sub { color: var(--muted); font: 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-end; }
+    nav a { color: #eee5d8; text-decoration: none; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    nav a:hover, nav a:focus { color: var(--gold-light); }
+    .hero { min-height: 590px; color: var(--ivory); background: linear-gradient(90deg, rgba(27,10,16,.94) 0%, rgba(36,16,22,.82) 48%, rgba(36,16,22,.45) 100%), url('https://images.unsplash.com/photo-1548625361-987f4f7c5b2a?auto=format&fit=crop&w=2000&q=85') center/cover; display: flex; align-items: center; }
+    .hero-inner { max-width: 1180px; width: 100%; margin: auto; padding: 88px 24px; }
+    .eyebrow { color: var(--gold-light); text-transform: uppercase; letter-spacing: .25em; font-size: 11px; font-weight: 700; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.16; }
+    h1 { max-width: 760px; font-size: clamp(42px, 7vw, 76px); margin: 20px 0; }
+    .hero p { max-width: 610px; color: #e2d8ca; font: 18px/1.8 var(--serif); }
+    .ornament { color: var(--gold); letter-spacing: .45em; margin: 26px 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-block; padding: 13px 21px; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; border: 1px solid var(--gold); transition: .2s ease; }
+    .button.primary { background: var(--gold); color: var(--wine); }
+    .button.secondary { color: var(--ivory); }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .quote-band { background: var(--paper); text-align: center; padding: 34px 20px; border-bottom: 1px solid #d7cbb6; }
+    .quote-band blockquote { max-width: 850px; margin: 0 auto; font: italic 22px/1.55 var(--serif); color: #49352d; }
+    .quote-band cite { display: block; margin-top: 10px; color: #826d53; font: 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .section { max-width: 1180px; margin: auto; padding: 82px 24px; }
+    .section-heading { text-align: center; max-width: 760px; margin: 0 auto 42px; }
+    .section-heading .eyebrow { color: #8c6a32; }
+    h2 { font-size: clamp(34px, 4vw, 48px); margin: 12px 0; color: var(--wine); }
+    .section-heading p { color: #665b50; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: #fffdf8; border: 1px solid #dfd3bf; padding: 28px; position: relative; }
+    .card:before { content: ""; position: absolute; top: 0; left: 28px; width: 44px; height: 2px; background: var(--gold); }
+    .card-icon { font: 30px var(--serif); color: #9c783d; }
+    .card h3 { font-size: 25px; color: var(--wine); margin: 14px 0 8px; }
+    .card p { color: #665d54; font-size: 14px; }
+    .card a { display: inline-block; margin-top: 12px; color: #75452e; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+    .miracles { background: var(--wine); color: var(--ivory); }
+    .miracles .section-heading .eyebrow { color: var(--gold-light); }
+    .miracles h2 { color: var(--ivory); }
+    .miracles .section-heading p { color: #d1c3b6; }
+    .miracles .card { background: #321923; border-color: rgba(201,164,92,.28); }
+    .miracles .card h3 { color: var(--gold-light); }
+    .miracles .card p { color: #d0c3b7; }
+    .miracles .card a { color: var(--gold-light); }
+    .notice { max-width: 900px; margin: 30px auto 0; padding: 18px 22px; border: 1px solid var(--line); color: #e0d3c5; font-size: 13px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .panel { background: var(--paper); padding: 38px; border: 1px solid #d7cbb6; }
+    .panel h2 { font-size: 36px; }
+    .panel p { color: #5e5147; }
+    .scripture { color: #8c6a32; font: italic 20px/1.5 var(--serif); }
+    .list { padding-left: 20px; color: #5e5147; }
+    .list li { margin: 8px 0; }
+    .cta { text-align: center; background: #e7dece; padding: 70px 24px; border-top: 1px solid #d8cbb7; }
+    .cta h2 { max-width: 700px; margin: 0 auto 15px; }
+    .cta p { max-width: 650px; margin: 0 auto 25px; color: #62564d; }
+    footer { background: #180b10; color: #c9bcae; padding: 42px 24px; text-align: center; }
+    footer .footer-brand { color: var(--gold-light); font: 20px var(--serif); letter-spacing: .14em; text-transform: uppercase; }
+    footer p { font-size: 12px; }
+    footer a { color: var(--gold-light); text-decoration: none; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 18px 0; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+    @media (max-width: 820px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; }
+      nav { justify-content: flex-start; gap: 12px 17px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .split { grid-template-columns: 1fr; gap: 25px; }
+      .hero { min-height: 540px; }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-inner { padding: 70px 22px; }
+      .hero p { font-size: 16px; }
+      .section { padding: 62px 20px; }
+      .brand-name { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Veritas Catholicam home">
+        <span class="brand-mark">✠</span>
+        <span><span class="brand-name">Veritas Catholicam</span><br><span class="brand-sub">The fullness of truth</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#faith">The Faith</a>
+        <a href="#apologetics">Apologetics</a>
+        <a href="#miracles">Miracles</a>
+        <a href="#prayer">Prayer</a>
+        <a href="#mission">Our Mission</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">A Catholic apostolate · Ad maiorem Dei gloriam</div>
+        <h1>Proclaiming the truth.<br>Leading souls to Christ.</h1>
+        <div class="ornament">✠ &nbsp; ✦ &nbsp; ✠</div>
+        <p>Discover the beauty of the Catholic faith: the Gospel of Jesus Christ, the teachings of His Church, the wisdom of the saints, and the enduring witness of faith throughout the centuries.</p>
+        <div class="actions">
+          <a class="button primary" href="#faith">Discover the faith</a>
+          <a class="button secondary" href="#miracles">Explore the miracles</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <blockquote>“I am the way, and the truth, and the life.”</blockquote>
+      <cite>John 14:6 · Sacred Scripture</cite>
+    </section>
+
+    <section class="section" id="faith">
+      <div class="section-heading">
+        <div class="eyebrow">Come and see</div>
+        <h2>Encounter the Catholic faith</h2>
+        <p>The Catholic faith is not merely an idea or a tradition. It is a response to Jesus Christ, who calls every person to know Him, follow Him, and live in His grace.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">✠</div>
+          <h3>The Gospel of Christ</h3>
+          <p>Begin with the life, death, and Resurrection of Jesus Christ, and discover the Good News at the heart of Christianity.</p>
+          <a href="#mission">Read the good news →</a>
+        </article>
+        <article class="card" id="apologetics">
+          <div class="card-icon">❧</div>
+          <h3>Why Catholicism?</h3>
+          <p>Explore the Church Christ founded, apostolic succession, the sacraments, and the continuity of Catholic teaching.</p>
+          <a href="#mission">Explore Catholic teaching →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">✧</div>
+          <h3>Scripture & Tradition</h3>
+          <p>Read the Bible alongside the living witness of the early Church, the Church Fathers, and the Catechism.</p>
+          <a href="#mission">Discover the sources →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="miracles" id="miracles">
+      <div class="section">
+        <div class="section-heading">
+          <div class="eyebrow">Signs that point beyond themselves</div>
+          <h2>Miracles & the supernatural</h2>
+          <p>Throughout history, Catholics have testified to extraordinary signs that invite reflection on God's action and call us to deeper faith in Christ.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">✧</div>
+            <h3>Eucharistic Miracles</h3>
+            <p>Explore reported Eucharistic miracles and the Church's careful approach to investigating extraordinary claims concerning the Holy Eucharist.</p>
+            <a href="#discernment">Learn about discernment →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">☼</div>
+            <h3>Marian Apparitions</h3>
+            <p>Learn about reported apparitions of the Blessed Virgin Mary, their messages, and the Church's discernment of them.</p>
+            <a href="#discernment">Learn about discernment →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">✠</div>
+            <h3>Saints & Other Signs</h3>
+            <p>Discover accounts associated with the saints, incorruptibility, healings, and other extraordinary events in Catholic history.</p>
+            <a href="#discernment">Learn about discernment →</a>
+          </article>
+        </div>
+        <div class="notice" id="discernment"><strong>A note on discernment:</strong> Not every reported miracle or apparition is approved by the Church. This apostolate will distinguish documented facts, the status of ecclesiastical investigations, approved devotion, and claims that remain unverified. Private revelations do not add to the deposit of faith; Christ is the definitive Revelation.</div>
+      </div>
+    </section>
+
+    <section class="section" id="prayer">
+      <div class="split">
+        <div>
+          <div class="eyebrow">Ora et labora</div>
+          <h2>Grow in prayer. Grow in Christ.</h2>
+          <p>Faith is nourished through prayer, the sacraments, the Word of God, and a life of charity. Find prayers and devotions that help you draw closer to Our Lord.</p>
+          <ul class="list">
+            <li>The Holy Rosary</li>
+            <li>The Divine Mercy Chaplet</li>
+            <li>Traditional Catholic prayers</li>
+            <li>Prayers for conversion and discernment</li>
+            <li>The lives and writings of the saints</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="eyebrow">A prayer to begin</div>
+          <h2>Come, Holy Spirit</h2>
+          <p class="scripture">“Lord, teach us to pray.”</p>
+          <p>Heavenly Father, draw all people to Your Son. Give us humble hearts, minds open to truth, and the courage to live the Gospel with charity. Through Christ our Lord. Amen.</p>
+          <p style="font-size:12px;color:#897967">A short original prayer for this apostolate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="mission">
+      <div class="eyebrow">Veritas Catholicam</div>
+      <h2>“Go therefore and make disciples of all nations.”</h2>
+      <p>Our mission is to share the truth of the Catholic faith with clarity, humility, and charity — always pointing beyond ourselves to Jesus Christ.</p>
+      <a class="button primary" href="#faith">Begin exploring</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">Veritas Catholicam</div>
+    <div class="ornament">✠</div>
+    <p><em>Ad maiorem Dei gloriam</em> — For the greater glory of God.</p>
+    <div class="footer-links">
+      <a href="#faith">The Faith</a><a href="#apologetics">Apologetics</a><a href="#miracles">Miracles</a><a href="#prayer">Prayer</a>
+    </div>
+    <p>An independent Catholic evangelization project. Not an official publication of the Holy See or any diocese or parish.</p>
+    <p>© <span id="year"></span> Veritas Catholicam</p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
